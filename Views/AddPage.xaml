@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             xmlns:addData="clr-namespace:ShoppingList.Views.AddData"
+             x:DataType="viewModels:AddViewModel"
+             x:Class="ShoppingList.Views.AddPage"
+             Title="{StaticResource AddPageTabText}">
+    <Grid RowDefinitions="auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="2">
+            
+            <Button
+                Grid.Column="0"
+                Text="{StaticResource AddProductTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="product">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsAddProductActive}"
+                                 Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            
+            <Button
+                Grid.Column="1"
+                Text="{StaticResource AddCategoryTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="category">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsAddCategoryActive}"
+                                 Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            
+            <Button
+                Grid.Column="2"
+                Text="{StaticResource AddRecipeTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="recipe">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding IsAddRecipeActive}"
+                                 Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            
+        </Grid>
+
+        <addData:AddProductView Grid.Row="1" IsVisible="{Binding IsAddProductActive}"/>
+        <addData:AddCategoryView Grid.Row="1" IsVisible="{Binding IsAddCategoryActive}"/>
+        <addData:AddRecipeView Grid.Row="1" IsVisible="{Binding IsAddRecipeActive}"/>
+
+    </Grid>
+</ContentPage>

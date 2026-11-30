@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             x:DataType="viewModels:AddViewModel"
+             x:Class="ShoppingList.Views.AddData.AddCategoryView">
+    <Grid RowDefinitions="*,*"
+          ColumnDefinitions="*,*"
+          RowSpacing="50"
+          ColumnSpacing="5"
+          Padding="50">
+        <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            Text="{StaticResource NameLabelText}"
+            FontSize="100"
+            VerticalOptions="End"/>
+        <Entry
+            Grid.Row="0"
+            Grid.Column="1"
+            FontSize="100"
+            VerticalOptions="End"
+            Text="{Binding FormCategoryName}"/>
+
+        <Button
+            Grid.Row="1"
+            Grid.Column="0"
+            Text="{StaticResource ClearButtonText}"
+            FontSize="Large"
+            VerticalOptions="End"
+            Command="{Binding ClearCategoryFormCommand}"/>
+        <Button
+            Grid.Row="1"
+            Grid.Column="1"
+            Text="{StaticResource AddButtonText}"
+            FontSize="Large"
+            VerticalOptions="End"
+            Command="{Binding AddCategoryCommand}"/>
+    </Grid>
+</ContentView>

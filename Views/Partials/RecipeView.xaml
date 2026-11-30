@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:partials="clr-namespace:ShoppingList.Views.Partials"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             x:Class="ShoppingList.Views.Partials.RecipeView"
+             x:DataType="models:Recipe">
+    <VerticalStackLayout Margin="5">
+        <Border Padding="5">
+            <toolkit:Expander>
+                <toolkit:Expander.Header>
+                    <Label Text="{Binding Name}" FontSize="Header"/>
+                </toolkit:Expander.Header>
+
+                <toolkit:Expander.Content>
+                    <VerticalStackLayout Spacing="10"
+                                         Padding="10"
+                                         Background="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}">
+                        <Label Text="{Binding Content}"
+                               FontSize="Large"/>
+                        <Label Text="{StaticResource IngredientsLabelText}"
+                               FontSize="Large"
+                               Margin="0,10,0,0"/>
+                        <CollectionView ItemsSource="{Binding Items}"
+                                        Margin="10,0,0,0">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:ShoppingItem">
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="{StaticResource DashCharacterText}"
+                                               FontSize="Medium"/>
+                                        <Label Text="{Binding ShoppingProduct.Name}"
+                                               FontSize="Medium"/>
+                                        <Label Text="{Binding Quantity}"
+                                               FontSize="Medium"/>
+                                        <Label Text="{Binding ShoppingProduct.Unit}"
+                                               FontSize="Medium"/>
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <Button Command="{Binding ImportIngridientsCommand, Source={RelativeSource AncestorType={x:Type viewModels:RecipeListViewModel}}, x:DataType=viewModels:RecipeListViewModel}"
+                                CommandParameter="{Binding .}"
+                                Text="{StaticResource ImportRecipeIngridientsButtonText}"
+                                FontSize="Medium"/>
+                    </VerticalStackLayout>
+                </toolkit:Expander.Content>
+            </toolkit:Expander>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

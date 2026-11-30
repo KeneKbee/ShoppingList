@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             x:Class="ShoppingList.Views.AddShoppingItemPage"
+             x:DataType="viewModels:AddShoppingItemViewModel"
+             Title="{StaticResource AddShoppingItemPageName}">
+    <Grid RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*" Padding="50" RowSpacing="50">
+        <Label Grid.Row="0"
+               Grid.Column="0"
+               Text="{StaticResource ProductLabelText}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+        <Picker Grid.Row="0"
+                Grid.Column="1"
+                FontSize="Large"
+                ItemsSource="{Binding Products}"
+                ItemDisplayBinding="{Binding Name}"
+                SelectedItem="{Binding FormShoppingItem.ShoppingProduct}"
+                VerticalOptions="Center"/>
+        
+        <Label Grid.Row="1"
+               Grid.Column="0"
+               Text="{StaticResource QuantityLabelText}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+        <Entry Grid.Row="1"
+               Grid.Column="1"
+               Text="{Binding FormShoppingItem.Quantity}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+
+        <Label Grid.Row="2"
+               Grid.Column="0"
+               Text="{StaticResource ShopLabelText}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+        <Entry Grid.Row="2"
+               Grid.Column="1"
+               Text="{Binding FormShoppingItem.Shop}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+
+        <Label Grid.Row="3"
+               Grid.Column="0"
+               Text="{StaticResource OptionalLabelText}"
+               FontSize="Large"
+               VerticalOptions="Center"/>
+        <CheckBox Grid.Row="3"
+                  Grid.Column="1"
+                  IsChecked="{Binding FormShoppingItem.IsOptional}"
+                  VerticalOptions="Center"/>
+
+        <Button Grid.Row="4"
+                Grid.ColumnSpan="2"
+                Text="{StaticResource AddButtonText}"
+                FontSize="Large"
+                Command="{Binding AddItemCommand}"
+                VerticalOptions="End"/>
+    </Grid>
+</ContentPage>

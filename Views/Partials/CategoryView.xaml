@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:partials="clr-namespace:ShoppingList.Views.Partials"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             x:Class="ShoppingList.Views.Partials.CategoryView"
+             x:DataType="models:CategoryList">
+    <VerticalStackLayout Margin="5">
+        <Border Padding="5">
+            <toolkit:Expander>
+                <toolkit:Expander.Header>
+                    <Label Text="{Binding Title}" FontSize="Header"/>
+                </toolkit:Expander.Header>
+
+                <toolkit:Expander.Content>
+                    <CollectionView ItemsSource="{Binding Items}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ShoppingItem">
+                                <partials:ProductView/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </toolkit:Expander.Content>
+            </toolkit:Expander>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

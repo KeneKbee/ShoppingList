@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ShoppingList.Views.Partials.ProductView"
+             x:DataType="models:ShoppingItem"
+             x:Name="Root"
+             SaveCommand="{Binding SaveListCommand, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}, x:DataType=viewModels:ListViewModel}">
+    <Border Padding="20, 10" Background="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray950}}">
+        <Grid ColumnDefinitions="5*, 95*">
+            <VerticalStackLayout Spacing="20">
+                <Button Command="{Binding BuyItemCommand, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}, x:DataType=viewModels:ListViewModel}" 
+                        CommandParameter="{Binding .}" 
+                        Text="{StaticResource ProductBuyButtonText}" 
+                        FontSize="Medium" 
+                        HeightRequest="65" 
+                        WidthRequest="75" 
+                        HorizontalOptions="Start">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsBought}"
+                                     Value="True">
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Command="{Binding DeleteItemCommand, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}, x:DataType=viewModels:ListViewModel}"
+                        CommandParameter="{Binding .}"
+                        Text="{StaticResource ProductRemoveButtonText}" 
+                        FontSize="12" 
+                        WidthRequest="75" 
+                        HorizontalOptions="Start"
+                        VerticalOptions="End"/>
+            </VerticalStackLayout>
+            <Grid Grid.Column="1" 
+                  RowDefinitions="75*,25*" 
+                  ColumnDefinitions="*,*">
+                <VerticalStackLayout Grid.Row="0" 
+                                     Grid.Column="0">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding ShoppingProduct.Name}" 
+                               FontSize="Medium">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsBought}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                    <Setter Property="TextColor" Value="GreenYellow" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Label Text="{StaticResource ProductRequiredText}" FontSize="Medium">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsOptional}"
+                                             Value="True">
+                                    <Setter Property="Text" Value="{StaticResource ProductOptionalText}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="ShopEntry"
+                           Text="{Binding Shop}" 
+                           Placeholder="{StaticResource AnyShopProductText}"
+                           FontSize="Medium"
+                           HorizontalOptions="Start"
+                           Margin="0, 5">
+                        <Entry.Behaviors>
+                            <toolkit:UserStoppedTypingBehavior StoppedTypingTimeThreshold="500"
+                                                               Command="{Binding SaveCommand, Source={x:Reference Root}}"/>
+                        </Entry.Behaviors>
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsBought}"
+                                         Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+                </VerticalStackLayout>
+                <HorizontalStackLayout Grid.Row="1" 
+                                       Grid.Column="0" 
+                                       Spacing="5">
+                    <Entry x:Name="QuantityEntry"
+                           Text="{Binding Quantity}" 
+                           FontSize="Medium" 
+                           Keyboard="Numeric"
+                           HorizontalTextAlignment="Center">
+                        <Entry.Behaviors>
+                            <toolkit:UserStoppedTypingBehavior StoppedTypingTimeThreshold="500"
+                                                               Command="{Binding SaveCommand, Source={x:Reference Root}}"/>
+                        </Entry.Behaviors>
+                        <Entry.Triggers>
+                            <DataTrigger TargetType="Entry"
+                                         Binding="{Binding IsBought}"
+                                         Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Entry.Triggers>
+                    </Entry>
+                    <Label Text="{Binding ShoppingProduct.Unit}"
+                           FontSize="Medium"
+                           VerticalOptions="Center"/>
+
+                    <Button Command="{Binding IncrementItemQuantityCommand, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}, x:DataType=viewModels:ListViewModel}" 
+                            CommandParameter="{Binding .}" 
+                            Text="{StaticResource ProductIncrementButtonText}" 
+                            FontSize="Medium" 
+                            VerticalOptions="Center" 
+                            HeightRequest="20" 
+                            WidthRequest="20">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding IsBought}"
+                                         Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button Command="{Binding DecrementItemQuantityCommand, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}, x:DataType=viewModels:ListViewModel}" 
+                            CommandParameter="{Binding .}" 
+                            Text="{StaticResource ProductDecrementButtonText}"
+                            FontSize="Medium" 
+                            VerticalOptions="Center" 
+                            HeightRequest="20" 
+                            WidthRequest="20">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding IsBought}"
+                                         Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Grid.RowSpan="2" 
+                                       Grid.Column="1" 
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="End" 
+                                       Spacing="5">
+                    <Label Text="{Binding ShoppingProduct.Price}" 
+                           FontSize="Large" />
+                    <Label Text="for 1" 
+                           FontSize="Medium"/>
+                    <Label Text="{Binding ShoppingProduct.Unit}" 
+                           FontSize="Medium"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Grid>
+    </Border>
+</ContentView>

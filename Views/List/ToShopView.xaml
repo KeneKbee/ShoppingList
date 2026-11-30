@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:partials="clr-namespace:ShoppingList.Views.Partials"
+             xmlns:list="clr-namespace:ShoppingList.Views.List"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ShoppingList.Views.List.ToShopView"
+             x:Name="Root">
+    <CollectionView ItemsSource="{Binding Items, Source={x:Reference Root}}" HorizontalOptions="Center">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:ShoppingItem">
+                <partials:ProductView IsVisible="{Binding IsBought, Converter={toolkit:InvertedBoolConverter}}"/>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.EmptyView>
+            <Label Text="{StaticResource EmptyListText}"/>
+        </CollectionView.EmptyView>
+    </CollectionView>
+</ContentView>

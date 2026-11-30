@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             xmlns:list="clr-namespace:ShoppingList.Views.List"
+             x:Class="ShoppingList.Views.ListPage"
+             x:DataType="viewModels:ListViewModel"
+             x:Name="Root"
+             Title="{StaticResource ShoppingListPageName}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{StaticResource AddItemToolbarText}"
+                     Command="{Binding BindingContext.AddItemCommand, Source={x:Reference Root}}"/>
+        <ToolbarItem Text="{StaticResource ExportToolbarText}"
+                     Command="{Binding BindingContext.ExportCommand, Source={x:Reference Root}}"/>
+        <ToolbarItem Text="{StaticResource ImportToolbarText}"
+                     Command="{Binding BindingContext.ImportCommand, Source={x:Reference Root}}"/>
+        <ToolbarItem Text="{StaticResource ClearToolbarText}"
+                     Command="{Binding BindingContext.ClearCommand, Source={x:Reference Root}}"/>
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="auto,auto,*">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="2">
+            <Button
+                Grid.Column="0"
+                Text="{StaticResource ShoppingListTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="shoppingList">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                         Binding="{Binding IsShoppingListActive}"
+                         Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+
+            <Button
+                Grid.Column="1"
+                Text="{StaticResource ToShopTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="toShop">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                         Binding="{Binding IsToShopActive}"
+                         Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+            
+            <Button
+                Grid.Column="2"
+                Text="{StaticResource ShoppingListByShopTabText}"
+                CornerRadius="1"
+                Command="{Binding SelectTabCommand}"
+                CommandParameter="shoppingListByShop">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                         Binding="{Binding IsShoppingListByShopActive}"
+                         Value="False">
+                        <Setter Property="BackgroundColor" Value="MediumPurple"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="1" HorizontalOptions="Center" Spacing="5">
+            <Label Text="{StaticResource SortByLabelText}"
+                   FontSize="Large"
+                   VerticalOptions="Center"/>
+            <Picker ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSortOption}"
+                    FontSize="Large"/>
+        </HorizontalStackLayout>
+
+        <list:ShoppingListView Grid.Row="2" 
+                               IsVisible="{Binding IsShoppingListActive}" 
+                               CategoryLists="{Binding SortedShoppingList}"/>
+        
+        <list:ToShopView Grid.Row="2" 
+                         IsVisible="{Binding IsToShopActive}" 
+                         Items="{Binding AllShoppingItems}"/>
+        
+        <list:ShoppingListByShopView Grid.Row="2" 
+                                     IsVisible="{Binding IsShoppingListByShopActive}" 
+                                     Items="{Binding ShoppingItemsByShop}"/>
+
+    </Grid>
+</ContentPage>

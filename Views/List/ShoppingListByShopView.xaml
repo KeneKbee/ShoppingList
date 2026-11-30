@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:partials="clr-namespace:ShoppingList.Views.Partials"
+             xmlns:list="clr-namespace:ShoppingList.Views.List"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             x:Class="ShoppingList.Views.List.ShoppingListByShopView"
+             x:Name="Root">
+    <VerticalStackLayout>
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+            <Label Text="{StaticResource FilterByLabelText}" FontSize="Medium" VerticalOptions="Center"/>
+            <Entry Text="{Binding ShopFilter, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}}" 
+                   FontSize="Medium" 
+                   Placeholder="{StaticResource ShopNameEntryPlaceholder}"/>
+        </HorizontalStackLayout>
+        <CollectionView ItemsSource="{Binding Items, Source={x:Reference Root}}" HorizontalOptions="Center">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ShoppingItem">
+                    <partials:ProductView/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="{StaticResource EmptyListText}" HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentView>

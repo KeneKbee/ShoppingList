@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             x:DataType="viewModels:AddViewModel"
+             x:Class="ShoppingList.Views.AddData.AddRecipeView">
+    <Grid RowDefinitions="*,*,*,*"
+          ColumnDefinitions="*,*"
+          RowSpacing="50"
+          ColumnSpacing="5"
+          Padding="50">
+        <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            Text="{StaticResource NameLabelText}"
+            FontSize="Large"
+            VerticalOptions="Center"/>
+        <Entry
+            Grid.Row="0"
+            Grid.Column="1"
+            FontSize="Large"
+            VerticalOptions="Center"
+            Text="{Binding FormRecipe.Name}"/>
+        
+        <Label
+            Grid.Row="1"
+            Grid.Column="0"
+            Text="{StaticResource ContentLabelText}"
+            FontSize="Large"
+            VerticalOptions="Center"/>
+        <ScrollView  
+                MaximumHeightRequest="200"
+                Grid.Row="1"
+                Grid.Column="1">
+            <Editor
+                AutoSize="TextChanges"
+                FontSize="Large"
+                VerticalOptions="Center"
+                Text="{Binding FormRecipe.Content}"/>
+        </ScrollView>
+        
+        <Label
+            Grid.Row="2"
+            Grid.Column="0"
+            Text="{StaticResource ProductsLabelText}"
+            FontSize="Large"
+            VerticalOptions="Center"/>
+        <Border Grid.Row="2" Grid.Column="1">
+            <ScrollView>
+                <Grid RowDefinitions="auto,auto,auto,auto,auto,auto" ColumnDefinitions="*,*" Padding="50, 0" RowSpacing="15">
+                    <Label Grid.Row="0"
+                           Grid.Column="0"
+                           Text="{StaticResource ProductLabelText}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+                    <Picker Grid.Row="0"
+                            Grid.Column="1"
+                            FontSize="Large"
+                            ItemsSource="{Binding Products}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding FormShoppingItem.ShoppingProduct}"
+                            VerticalOptions="Center"/>
+
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Text="{StaticResource QuantityLabelText}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+                    <Entry Grid.Row="1"
+                           Grid.Column="1"
+                           Text="{Binding FormShoppingItem.Quantity}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+
+                    <Label Grid.Row="2"
+                           Grid.Column="0"
+                           Text="{StaticResource ShopLabelText}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+                    <Entry Grid.Row="2"
+                           Grid.Column="1"
+                           Text="{Binding FormShoppingItem.Shop}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+
+                    <Label Grid.Row="3"
+                           Grid.Column="0"
+                           Text="{StaticResource OptionalLabelText}"
+                           FontSize="Large"
+                           VerticalOptions="Center"/>
+                    <CheckBox Grid.Row="3"
+                              Grid.Column="1"
+                              IsChecked="{Binding FormShoppingItem.IsOptional}"
+                              VerticalOptions="Center"/>
+
+                    <Button Command="{Binding AddItemToRecipeCommand}" Grid.Row="4" Grid.ColumnSpan="2" Text="Add Item"/>
+
+                    <VerticalStackLayout Grid.Row="5" Grid.ColumnSpan="2" BindableLayout.ItemsSource="{Binding FormRecipe.Items}">
+                        <Label Text="{StaticResource ProductsLabelText}" FontSize="Medium"/>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ShoppingItem">
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding ShoppingProduct.Name}" FontSize="Medium"/>
+                                    <Label Text="{StaticResource ProductRequiredText}" FontSize="Medium">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsOptional}"
+                                             Value="True">
+                                                <Setter Property="Text" Value="{StaticResource ProductOptionalText}"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Text="{Binding Quantity}" FontSize="Medium"/>
+                                    <Label Text="{Binding ShoppingProduct.Unit}" FontSize="Medium"/>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Grid>
+            </ScrollView>
+        </Border>
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="0"
+            Text="{StaticResource ClearButtonText}"
+            FontSize="Large"
+            VerticalOptions="End"
+            Command="{Binding ClearRecipeFormCommand}"/>
+        <Button
+            Grid.Row="3"
+            Grid.Column="1"
+            Text="{StaticResource AddButtonText}"
+            FontSize="Large"
+            VerticalOptions="End"
+            Command="{Binding AddRecipeCommand}"/>
+    </Grid>
+</ContentView>

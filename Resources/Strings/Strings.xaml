@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <x:String x:Key="AppName">Shopping List</x:String>
+    
+    <x:String x:Key="ShoppingListPageName">Your List</x:String>
+    <x:String x:Key="ShoppingListPageTabText">Shopping List</x:String>
+    <x:String x:Key="AddShoppingItemPageName">Add Item</x:String>
+    <x:String x:Key="AddPageName">Add...</x:String>
+    <x:String x:Key="AddPageTabText">Add Data</x:String>
+    <x:String x:Key="RecipePageName">Your Recipes</x:String>
+    <x:String x:Key="RecipeListPageTabText">Recipes</x:String>
+
+    <x:String x:Key="AddItemToolbarText">Add Item</x:String>
+    <x:String x:Key="ExportToolbarText">Export</x:String>
+    <x:String x:Key="ImportToolbarText">Import</x:String>
+    <x:String x:Key="ClearToolbarText">Clear</x:String>
+
+    <x:String x:Key="ShoppingListTabText">Shopping List</x:String>
+    <x:String x:Key="ToShopTabText">To Shop</x:String>
+    <x:String x:Key="ShoppingListByShopTabText">Shopping List by Shop</x:String>
+    <x:String x:Key="SortByLabelText">Sort By:</x:String>
+    <x:String x:Key="FilterByLabelText">Filter By:</x:String>
+
+    <x:String x:Key="EmptyShoppingListText">List is empty. Try adding products into it or import one.</x:String>
+    <x:String x:Key="EmptyListText">List is empty.</x:String>
+    <x:String x:Key="EmptyRecipeListText">No Recipes.</x:String>
+
+    <x:String x:Key="ProductBuyButtonText">Buy</x:String>
+    <x:String x:Key="ProductRemoveButtonText">Remove</x:String>
+    <x:String x:Key="ProductIncrementButtonText">+</x:String>
+    <x:String x:Key="ProductDecrementButtonText">-</x:String>
+
+    <x:String x:Key="ProductRequiredText">(Required)</x:String>
+    <x:String x:Key="ProductOptionalText">(Optional)</x:String>
+    
+    <x:String x:Key="AnyShopProductText">Any Shop</x:String>
+
+    <x:String x:Key="ShopNameEntryPlaceholder">Shop Name</x:String>
+    
+    <x:String x:Key="AddProductTabText">Product</x:String>
+    <x:String x:Key="AddCategoryTabText">Category</x:String>
+    <x:String x:Key="AddRecipeTabText">Recipe</x:String>
+
+    <x:String x:Key="NameLabelText">Name:</x:String>
+    <x:String x:Key="PriceLabelText">Price:</x:String>
+    <x:String x:Key="CategoryLabelText">Category:</x:String>
+    <x:String x:Key="UnitLabelText">Unit:</x:String>
+    <x:String x:Key="ContentLabelText">Content:</x:String>
+    <x:String x:Key="ProductsLabelText">Products:</x:String>
+    
+    <x:String x:Key="ProductLabelText">Product:</x:String>
+    <x:String x:Key="QuantityLabelText">Quantity:</x:String>
+    <x:String x:Key="ShopLabelText">Shop:</x:String>
+    <x:String x:Key="OptionalLabelText">Optional:</x:String>
+
+    <x:String x:Key="AddButtonText">Add</x:String>
+    <x:String x:Key="ClearButtonText">Clear</x:String>
+
+    <x:String x:Key="IngredientsLabelText">Ingredients:</x:String>
+    <x:String x:Key="DashCharacterText">-</x:String>
+    <x:String x:Key="ImportRecipeIngridientsButtonText">Import Ingredients</x:String>
+</ResourceDictionary>
