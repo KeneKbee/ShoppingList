@@ -7,23 +7,25 @@
              xmlns:viewModels="clr-namespace:ShoppingList.ViewModels"
              x:Class="ShoppingList.Views.List.ShoppingListByShopView"
              x:Name="Root">
-    <VerticalStackLayout>
-        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
-            <Label Text="{StaticResource FilterByLabelText}" FontSize="Medium" VerticalOptions="Center"/>
-            <Entry Text="{Binding ShopFilter, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}}" 
-                   FontSize="Medium" 
-                   Placeholder="{StaticResource ShopNameEntryPlaceholder}"/>
-        </HorizontalStackLayout>
-        <CollectionView ItemsSource="{Binding Items, Source={x:Reference Root}}" HorizontalOptions="Center">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:ShoppingItem">
-                    <partials:ProductView/>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
+    <ScrollView>
+        <VerticalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="{StaticResource FilterByLabelText}" FontSize="Medium" VerticalOptions="Center"/>
+                <Entry Text="{Binding ShopFilter, Source={RelativeSource AncestorType={x:Type viewModels:ListViewModel}}}" 
+               FontSize="Medium" 
+               Placeholder="{StaticResource ShopNameEntryPlaceholder}"/>
+            </HorizontalStackLayout>
+            <CollectionView ItemsSource="{Binding Items, Source={x:Reference Root}}" HorizontalOptions="Center">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShoppingItem">
+                        <partials:ProductView/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
 
-            <CollectionView.EmptyView>
-                <Label Text="{StaticResource EmptyListText}" HorizontalOptions="Center"/>
-            </CollectionView.EmptyView>
-        </CollectionView>
-    </VerticalStackLayout>
+                <CollectionView.EmptyView>
+                    <Label Text="{StaticResource EmptyListText}" HorizontalOptions="Center"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentView>
